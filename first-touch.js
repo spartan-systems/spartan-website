@@ -21,8 +21,8 @@
       t: Date.now(),
       r: referrer,
       h: location.hostname.toLowerCase(),
-      // The path alone, and no segment long enough to be a link token.
-      p: location.pathname.replace(/\/[A-Za-z0-9_\-]{20,}/g, '/:token').slice(0, 200),
+      // The path alone, and no link token: a long segment with a digit, a capital or an underscore.
+      p: location.pathname.replace(/\/(?=[a-z\-]*[A-Z0-9_])[A-Za-z0-9_\-]{20,}/g, '/:token').slice(0, 200),
       s: tag('utm_source'),
       m: tag('utm_medium'),
       c: tag('utm_campaign'),
