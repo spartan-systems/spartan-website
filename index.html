@@ -1005,7 +1005,7 @@
     dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target===stage) dlg.close(); });
   })();
 
-  // Each type maps to a query parameter the app's /search page reads.
+  // Each type maps to a query parameter the app's /search page reads. A whole NSN skips the results.
   (function(){
     const form=document.querySelector('.finder');
     const input=document.getElementById('hero-q');
@@ -1017,6 +1017,7 @@
       part:{param:'partNumber',label:'Part number',ph:'MS21042L3'},
       item:{param:'itemName',label:'Item name',ph:'Nut, self-locking'}
     };
+    const searchUrl=form.action;
     let active='nsn';
     const choose=type=>{
       active=type;
@@ -1034,12 +1035,13 @@
     form.addEventListener('submit',e=>{
       const typed=input.value.trim();
       if(!typed){ e.preventDefault(); input.value=''; input.focus(); return; }
+      const digits=typed.replace(/[^0-9A-Za-z]/g,'');
+      const niin=active!=='nsn'?null:/^[0-9]{13}$/.test(digits)?digits.slice(4):/^[0-9]{9}$/.test(digits)?digits:null;
+      // A whole NSN or NIIN opens its part page. Anything else goes to the search results.
+      form.action=searchUrl+(niin?'/'+niin:'');
+      hidden.disabled=!!niin;
       hidden.name=types[active].param;
-      if(active==='nsn'){
-        // The search's NIIN filter takes 9 digits, so a 13-digit NSN is cut to its NIIN.
-        const digits=typed.replace(/[^0-9A-Za-z]/g,'');
-        hidden.value=/^[0-9]{13}$/.test(digits)?digits.slice(4):/^[0-9]{9}$/.test(digits)?digits:typed;
-      } else hidden.value=typed;
+      hidden.value=typed;
     });
   })();
 
