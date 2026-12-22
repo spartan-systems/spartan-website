@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Read a DLA RFQ, Line by Line</title>
+<meta name="description" content="A real DIBBS solicitation taken apart: approved sources, R and I codes, delivery and FOB lines, packaging data and the procurement history table.">
+<link rel="canonical" href="https://spartansystems.us/guides/read-a-dla-rfq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Spartan Systems">
+<meta property="og:title" content="How to Read a DLA RFQ, Line by Line">
+<meta property="og:description" content="A real DIBBS solicitation taken apart: approved sources, R and I codes, delivery and FOB lines, packaging data and the procurement history table.">
+<meta property="og:url" content="https://spartansystems.us/guides/read-a-dla-rfq/">
+<meta property="og:image" content="https://spartansystems.us/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spartan Systems dashboard showing open DIBBS opportunities">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://data.spartansystems.us/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to read a DLA RFQ",
+  "description": "A real DIBBS solicitation taken apart: approved sources, R and I codes, delivery and FOB lines, packaging data and the procurement history table.",
+  "url": "https://spartansystems.us/guides/read-a-dla-rfq/",
+  "mainEntityOfPage": "https://spartansystems.us/guides/read-a-dla-rfq/",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "Spartan Systems",
+    "url": "https://spartansystems.us/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Spartan Systems",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://spartansystems.us/spartan_logo.png"
+    }
+  }
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17734229904"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+  });
+  gtag('js', new Date());
+
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('config', 'AW-17734229904');
+</script>
+<!-- First visit (SPAR-335): where this browser first arrived from, in a cookie the app reads at sign-up -->
+<script defer src="/first-touch.js"></script>
+<!-- PostHog: same project as data.spartansystems.us, which reads this cookie, so one visitor ID runs from the ad to sign-up -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_so5z6RXAcjGS2kTRKLGTJLwKpjH8pQUSJA7NbRuaBzWq', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageleave: true,
+    cross_subdomain_cookie: true,
+  });
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="/spartan_logo.png" alt="Spartan Systems"></a>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="/">Home</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="https://data.spartansystems.us/login" class="btn-login">Log In</a></li>
+  </ul>
+</nav>
+
+<main>
+<p class="crumb"><a href="/guides/">Guides</a></p>
+<h1>How to read a DLA RFQ</h1>
+<p class="updated">Spartan Systems. Last checked December 21, 2026.</p>
+
+<p>Read the item description in Section B first, because it tells you whether you are allowed to supply the part at all. Then read the delivery and packaging lines under it, then the notes in Section A. The clauses at the back are mostly the same from one RFQ to the next.</p>
+<p>The lines below come from SPE7M127U0050, an RFQ for an electromagnetic actuator armature, <a href="https://catalog.spartansystems.us/nsn/5945-00-545-9827">NSN 5945-00-545-9827</a>. DLA posted it in fall 2026 and it has closed.</p>
+
+<h2>Section B, the item description</h2>
+<pre>NSN/MATERIAL:5945005459827
+ITEM DESCRIPTION
+ARMATURE,ELECTROMAGNETIC ACTUATOR
+RA001: THIS DOCUMENT INCORPORATES TECHNICAL
+  AND/OR QUALITY REQUIREMENTS ...
+RP001: DLA PACKAGING REQUIREMENTS FOR
+  PROCUREMENT
+RD003, COVERED DEFENSE INFORMATION
+  POTENTIALLY APPLIES
+CRITICAL APPLICATION ITEM
+MAROTTA CONTROLS INC  99657  P/N 202021
+MAROTTA CONTROLS INC  99657
+  P/N 283854-0001 ITEM 1</pre>
+<p>The last lines are the approved items, each one a company, a CAGE and a part number. You may be the manufacturer or a dealer selling its part. Either way the thing in the box has to be one of these. If the RFQ cites a drawing or a military specification and no part numbers, the drawing controls and any shop that can build to it may quote.</p>
+<p>The codes that start with R or I point to full paragraphs in the DLA Master List of Technical and Quality Requirements. DLA prints the number and expects you to look up the text. It's posted on the <a href="https://www.dla.mil/Acquisition/Policy-and-Directives/">DLA policy page</a> beside the Master Solicitation. For a simplified buy, use the revision in effect on the issue date or the award date.</p>
+<p>These are worth recognizing on sight:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Code or line</th><th>What it means for your quote</th></tr></thead>
+<tbody>
+<tr><td>RP001</td><td>Standard DLA packaging, marking and pallet rules apply</td></tr>
+<tr><td>RQ032</td><td>The technical data is export controlled. You and the manufacturer both need <a href="/guides/jcp-certification/">JCP certification and DLA's approval</a></td></tr>
+<tr><td>RD002</td><td>Covered defense information applies, so the cybersecurity clauses do too</td></tr>
+<tr><td>RD004, RD005</td><td>CMMC Level 2. RD004 accepts a self-assessment. RD005 needs a third-party one. You must hold it when the award is made</td></tr>
+<tr><td>Critical application item</td><td>DLA's term for a part whose failure could affect mission, performance, readiness or safety</td></tr>
+</tbody></table></div>
+
+<h2>The CLIN and the lines under it</h2>
+<pre>CLIN  PR          PRLI  UI  QUANTITY
+0001  1000246210  0001  EA  14.000
+DELIVERY (IN DAYS):0015
+DELIVER FOB: ORIGIN
+QTY VARIANCE: PLUS 0% MINUS 0%
+INSPECTION POINT: DESTINATION
+ACCEPTANCE POINT: DESTINATION</pre>
+<p>UI is the unit of issue, and your price is per unit of issue. EA is each, HD is a hundred and BX is a box. If you price an HD line by the piece you have offered DLA a hundred parts for the price of one.</p>
+<p>Delivery here is 15 days after the order, which is short for a machined part. You can quote more days and still bid without exception. A quantity variance of zero means the contract is for exactly what it says.</p>
+<p>FOB Origin with inspection at destination puts the buy in DLA's First Destination Transportation program. The government arranges the truck, so leave freight out of your unit price. On FOB Destination you pay the freight and it belongs in the price.</p>
+<p>A First Article Test or Production Lot Test shows up as its own CLIN with a quantity of 1 EA. An RFQ with either one is never awarded automatically.</p>
+
+<h2>Prep for delivery</h2>
+<pre>PKGING DATA - MIL-STD-2073-1E
+QUP:001 PRES MTHD:41 CLNG/DRY:1 PRESV MAT:00
+WRAP MAT:00 CUSH/DUNN MAT:NA
+UNIT CONT:D3 OPI:M
+MARKING SHALL BE IN ACCORDANCE WITH MIL-STD-129.</pre>
+<p>This block decides what the box costs. Method 41 is a heat-sealed watervaporproof bag, one part per pack. If you have never bought that material, get a price from a military packaging house before you quote. <a href="/guides/packaging-and-marking/">Our packaging guide</a> decodes the rest of these fields.</p>
+
+<h2>Section A, the notes that change the deal</h2>
+<p>The U in the ninth position makes this an automated indefinite delivery contract. It runs one year. Section A gives the numbers that matter:</p>
+<ul>
+  <li>Estimated Annual Quantity: 14 EA. DLA does not promise to buy them.</li>
+  <li>Guaranteed Contract Minimum Quantity: 2 EA, and that only binds once you have delivered on a first order.</li>
+  <li>Minimum Delivery Order Quantity: 3 EA.</li>
+</ul>
+<p>Your price has to hold for the whole year at orders as small as three. The same section says a quote valid for fewer than 90 days, or one offering surplus, is out of the automated award. Neither would be a problem on a T.</p>
+<p>Section A also carries the set-aside. This one cites FAR 52.219-6, Notice of Total Small Business Set-Aside, with NAICS 335314. See <a href="/guides/small-business-set-asides/">how set-asides work on DIBBS</a> if you are a dealer.</p>
+
+<h2>Procurement history is printed in the RFQ</h2>
+<p>Look near the end of Section A for recent buys. We checked 171 RFQs from fall 2026 and 121 of them had this table. These are six of the ten rows in this one, with the CAGE and contract columns left out:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>AWD date</th><th class="n">Quantity</th><th class="n">Unit cost</th><th>Surplus material</th></tr></thead>
+<tbody>
+<tr><td class="d">2026-08-04</td><td class="n">13</td><td class="n">$190.00</td><td>Y</td></tr>
+<tr><td class="d">2026-07-27</td><td class="n">10</td><td class="n">$300.00</td><td>N</td></tr>
+<tr><td class="d">2026-05-04</td><td class="n">11</td><td class="n">$358.00</td><td>Y</td></tr>
+<tr><td class="d">2026-03-26</td><td class="n">8</td><td class="n">$150.50</td><td>N</td></tr>
+<tr><td class="d">2025-05-21</td><td class="n">5</td><td class="n">$165.00</td><td>Y</td></tr>
+<tr><td class="d">2017-06-13</td><td class="n">8</td><td class="n">$155.00</td><td>N</td></tr>
+</tbody></table></div>
+<p>The Y rows were government surplus, which this RFQ won't take automatically. Set them aside and the two 2026 prices left are $150.50 and $300.00. That is a wide gap, and <a href="/guides/dla-award-prices/">the award record</a> is where you go to explain it.</p>
+
+<h2>Who to ask</h2>
+<p>The buyer's name and contact details are in block 5 of the first page. Ask before the return date and quote the RFQ number and NSN. If you can't make the date but expect to have a price later, DLA asks you to submit a No Bid with the date you expect to quote. You can replace it with a real quote as long as no award has been made.</p>
+
+<div class="related">
+<h2>Related guides</h2>
+<ul>
+  <li><a href="/guides/packaging-and-marking/">DLA packaging and marking requirements</a></li>
+  <li><a href="/guides/dla-award-prices/">How to find past DLA award prices</a></li>
+  <li><a href="/guides/how-to-bid-on-dibbs/">How to bid on DIBBS</a></li>
+</ul>
+</div>
+</main>
+
+<footer>
+  <img src="/spartan_logo.png" alt="Spartan Systems">
+  <ul class="footer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="https://catalog.spartansystems.us/fsc">NSN Catalog</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="mailto:sales@spartansystems.us">Contact Us</a></li>
+    <li><a href="/privacy/">Privacy Policy</a></li>
+    <li><a href="/terms/">Terms of Service</a></li>
+    <li><a href="/sms/">SMS Terms</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Spartan Systems. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
